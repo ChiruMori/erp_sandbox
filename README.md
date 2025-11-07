@@ -1,75 +1,41 @@
-# React + TypeScript + Vite
+# 经营模拟沙盘系统
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+测试账号
 
-Currently, two official plugins are available:
+- test@example.com
+- password123
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 功能说明
 
-## React Compiler
+参考 [PRD](./PRD.md) 文档。
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+## 使用说明
 
-Note: This will impact Vite dev & build performances.
+### 测试启动
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+pnpm install
+pnpm dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 构建项目
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+pnpm build
 ```
+
+注：项目提供的 docker 指令基本都经过测试并验证可用，可以使用 docker-compose 方式进行部署。
+
+## AI 过程
+
+本项目99%部分代码、文档（含 PRD）均由 AI 辅助生成，基本过程如下：
+
+1. 使用 AI Agent 详细沟通需求，并输出明细 PRD
+2. 准备好开发环境，安装包必要的依赖，如 React、Vite、TypeScript、Ant Design 等
+3. 在 VSCode 中使用 Github Copilot，配合 Claude Sonnect4 进行代码编写。
+   1. 说明我们项目在使用的开发环境情况（pnpm, UI 库, 语言环境等）
+   2. 场景模拟，将 AI 带入项目开发环境中去，让其理解潜在的需求（我们只需要一个原型，又要为以后的后端接入流出接口等）
+   3. 由 Agent 全盘负责项目框架，在过程中通过反馈给予必要的指导
+   4. AI 完成一版后，进行功能审查，并整理好后，配合模拟的场景、角色反馈给 AI 完成迭代
+   5. 重复此过程，包括部署脚本在内的一切内容均由 AI 主导完成，人工仅做必要的校验和把控
+4. 部署、交付演示
