@@ -1,0 +1,50 @@
+# 开发相关文件
+node_modules
+src
+public
+.git
+.gitignore
+
+# 构建工具配置
+*.config.js
+*.config.ts
+tsconfig*.json
+vite.config.ts
+eslint.config.js
+
+# 开发文件
+*.md
+.env*
+.vscode
+.idea
+
+# 日志文件
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 缓存目录
+.cache
+.npm
+.yarn
+
+# 测试文件
+__tests__
+*.test.*
+*.spec.*
+coverage
+
+# OS 相关文件
+.DS_Store
+Thumbs.db
+
+# 临时文件
+*.tmp
+*.temp
+
+# 部署脚本（不需要在镜像中）
+deploy.sh
+deploy.bat
+
+erp-demo.tar
